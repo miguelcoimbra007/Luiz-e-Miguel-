@@ -30,10 +30,12 @@ def texto_produto(produto):
 
 def escolher(lista, formatar_item):
     for i, item in enumerate(lista, start=1):
-        print(f"  {i}. {formatar_item(item)}")
-    escolha = input("Escolha o numero: ")
-    if escolha.isdigit() and 1 <= int(escolha) <= len(lista):
-        return lista[int(escolha) - 1]
+        print(f"{i}. {formatar_item(item)}")
+        
+    i = input("Escolha o numero: ")
+    if i.isdigit() and 1 <= int(i) <= len(lista):
+        return lista[int(i) - 1]
+
     return None
 
 
@@ -50,25 +52,26 @@ def novo_pedido(loja):
     print("Escolha o vendedor:")
     vendedor = escolher(vendedores, texto_vendedor)
 
-    if not cliente or not vendedor:
-        print("operacao cancelada.")
+    if cliente is None or vendedor is None:
+        print("Operacao cancelada.")
         return
 
     pedido = loja.criar_pedido(cliente, vendedor)
-    while True:
-        print("Escolha um produto:")
-        produto = escolher(loja.produtos, texto_produto)
-        if not produto:
-            break
-        qtd = int(input("Quantidade: "))
-        produto["estoque"] -= qtd
-        pedido.adicionar_item(produto["nome"], produto["preco"], qtd)
-        if input("Adicionar outro produto? (s/n): ").lower() != "s":
-            break
+
+    print("Escolha um produto:")
+    produto = escolher(loja.produtos, texto_produto)
+
+    if produto is None:
+        print("Operacao cancelada.")
+        return
+
+    i = int(input("quantidade: "))
+
+    produto["estoque"] -= i
+    pedido.adicionar_item(produto["nome"], produto["preco"], i)
 
     pedido.finalizar()
-    print("Pedido finalizado! Total: R$", pedido.calcular_total())
-
+    print("pedido finalizado! Total: R$", pedido.calcular_total())
 
 def listar_clientes(loja):
     for c in loja.clientes:
@@ -92,7 +95,7 @@ def registrar_chamado(loja):
 
 
 def menu():
-    print("\n=== LOJA DE ELETRONICOS ===")
+    print("=== LOJA DE ELETRONICOS ===")
     print("1. Listar produtos")
     print("2. Novo pedido")
     print("3. Listar clientes")
@@ -103,7 +106,7 @@ def menu():
 
 
 def main():
-    loja = Loja("TechPoint")
+    loja = Loja("techPoint")
     dados(loja)
 
     acoes = {
