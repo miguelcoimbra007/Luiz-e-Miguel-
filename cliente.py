@@ -2,4 +2,4 @@ class Cliente:
     def __init__(self, nome, email):
         self.nome = nome
         self.email = email
-        self.pedidos = []  
+        self.pedidos = []  #associação: cliente conhece pedidos

@@ -1,7 +1,7 @@
 class Pedido:
     def __init__(self, cliente, vendedor):
-        self.cliente = cliente     
-        self.vendedor = vendedor    
+        self.cliente = cliente     #associação
+        self.vendedor = vendedor    #associação
         self.itens = []             
 
     def adicionar_item(self, produto, preco, quantidade):

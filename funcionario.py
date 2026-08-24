@@ -4,7 +4,7 @@ class Funcionario:
         self.salario_base = salario_base
 
     def calcular_bonus(self):
-        return 0
+        return 0  #polimorfismo pois depende da quantidade de vendas e etc
 
     def exibir_dados(self):
         return f"{self.nome}  salario base: R$ {self.salario_base}  bonus: R$ {self.calcular_bonus()}"
